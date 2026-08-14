@@ -1,0 +1,260 @@
+<!-- templates/movimentacoes/historico.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico — {{ produto.nome }}</title>
+    <style>
+        /* Configurações Gerais */
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #ffffff;
+        }
+
+        /* Container Principal (Glassmorphism) */
+        .container {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 40px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 1000px; /* Bem largo para acomodar a tabela confortavelmente */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Cabeçalho */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabela de Resumo */
+        .summary-table {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-collapse: collapse;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .summary-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Tabela Principal (Histórico) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+        }
+
+        th {
+            background: rgba(0, 173, 181, 0.15);
+            color: #00adb5;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Cores de Status e Badges */
+        .text-green { color: #4ade80 !important; font-weight: 600; }
+        .text-red { color: #ff6b6b !important; font-weight: 600; }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-entrada { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+        .badge-saida { background: rgba(255, 107, 107, 0.15); color: #ff6b6b; }
+
+        /* Botões */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background: #00adb5;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #00c4ce;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background: transparent;
+            color: #00adb5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid #00adb5;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 173, 181, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Estado Vazio (Sem registros) */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #b0bec5;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Cabeçalho e Botão de Nova Movimentação -->
+        <div class="header-section">
+            <h1 class="title">Histórico — {{ produto.nome }}</h1>
+            <a href="/movimentacoes/nova?produto_id={{ produto.id }}" class="btn-primary">
+                + Registrar movimentação
+            </a>
+        </div>
+
+        <!-- Resumo do produto -->
+        <table class="summary-table">
+            <tr>
+                <td><strong>Estoque atual</strong></td>
+                <td>{{ produto.estoque_atual }}</td>
+            </tr>
+            <tr>
+                <td><strong>Total de entradas</strong></td>
+                <td class="text-green">+ {{ total_entradas }}</td>
+            </tr>
+            <tr>
+                <td><strong>Total de saídas</strong></td>
+                <td class="text-red">- {{ total_saidas }}</td>
+            </tr>
+        </table>
+
+        <!-- Histórico de movimentações -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo</th>
+                        <th>Quantidade</th>
+                        <th>Preço unit.</th>
+                        <th>Total</th>
+                        <th>Observação</th>
+                        <th>Registrado por</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in movimentacoes %}
+                    <tr>
+                        <td>{{ m.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>
+                            {% if m.tipo.value == 'entrada' %}
+                                <span class="badge badge-entrada">▲ Entrada</span>
+                            {% else %}
+                                <span class="badge badge-saida">▼ Saída</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ m.quantidade }}</td>
+                        <td>R$ {{ "%.2f"|format(m.preco_unitario) }}</td>
+                        <td>R$ {{ "%.2f"|format(m.valor_total) }}</td>
+                        <td>{{ m.observacao or "—" }}</td>
+                        <td>{{ m.usuario.nome if m.usuario else "—" }}</td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not movimentacoes %}
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            Nenhuma movimentação registrada.
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Voltar ao produto -->
+        <div>
+            <a href="/produtos/{{ produto.id }}" class="btn-outline">
+                ← Voltar ao produto
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

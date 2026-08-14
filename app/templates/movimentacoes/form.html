@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Movimentação — AAPM SENAI</title>
+    <style>
+        /* Configurações Gerais */
+        body {
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        /* Container Principal (Glassmorphism) */
+        .container {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 40px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+        }
+
+        .title {
+            margin: 0 0 25px 0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilo para a mensagem de erro */
+        .error-msg {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Organização do Formulário */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Espaçamento automático entre os campos */
+            text-align: left;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+            color: #b0bec5;
+            font-weight: 300;
+            gap: 8px;
+        }
+
+        /* Inputs e Selects adaptados ao tema escuro */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #00adb5;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 8px rgba(0, 173, 181, 0.3);
+        }
+
+        /* Fundo escuro para as opções do select não ficarem brancas */
+        option {
+            background: #203a43;
+            color: #ffffff;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Textos auxiliares (estoque, subtotal) */
+        .info-text {
+            color: #b0bec5;
+            font-size: 13px;
+            margin: -5px 0 5px 0;
+            font-weight: 300;
+        }
+        
+        .info-text strong {
+            color: #00adb5; /* Destaque na cor principal */
+            font-weight: 600;
+        }
+
+        /* Grupo de botões */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Botão Principal */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #00adb5;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.3);
+            cursor: pointer;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .btn-submit:hover {
+            background: #00c4ce;
+            transform: translateY(-2px);
+        }
+
+        /* Botão Cancelar (mesmo estilo do criar conta) */
+        .btn-cancel {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #00adb5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 2px solid #00adb5;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(0, 173, 181, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+
+    <div class="container">
+        <h1 class="title">Registrar movimentação</h1>
+
+        {% if erro %}
+            <div class="error-msg">{{ erro }}</div>
+        {% endif %}
+
+        <form action="/movimentacoes/nova" method="post">
+
+            <label>Produto:
+                <select name="produto_id" required id="select-produto">
+                    <option value="">Selecione...</option>
+                    {% for p in produtos %}
+                        <option value="{{ p.id }}"
+                                data-estoque="{{ p.estoque_atual }}"
+                                data-preco="{{ p.preco }}"
+                            {{ 'selected' if produto_id == p.id else '' }}>
+                            {{ p.nome }} — estoque: {{ p.estoque_atual }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <!-- Exibe o estoque atual -->
+            <p id="info-estoque" class="info-text" style="display:none">
+                Estoque atual: <strong id="valor-estoque">0</strong>
+            </p>
+
+            <label>Tipo:
+                <select name="tipo" required id="select-tipo">
+                    <option value="">Selecione...</option>
+                    {% for t in tipos %}
+                        <option value="{{ t.value }}">
+                            {{ "▲ Entrada" if t.value == 'entrada' else "▼ Saída" }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>Quantidade:
+                <input type="number"
+                       name="quantidade"
+                       min="1"
+                       required
+                       id="input-quantidade"
+                       placeholder="Ex: 10">
+            </label>
+
+            <label>Preço unitário (R$):
+                <input type="number"
+                       name="preco_unitario"
+                       step="0.01"
+                       min="0"
+                       required
+                       id="input-preco"
+                       placeholder="0,00">
+            </label>
+
+            <!-- Subtotal calculado em tempo real -->
+            <p id="info-subtotal" class="info-text" style="display:none">
+                Subtotal: <strong id="valor-subtotal">R$ 0,00</strong>
+            </p>
+
+            <label>Observação (opcional):
+                <input type="text"
+                       name="observacao"
+                       maxlength="255"
+                       placeholder="Ex: Compra fornecedor X, Venda balcão...">
+            </label>
+
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Registrar Movimentação</button>
+                <a href="/movimentacoes" class="btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const selectProduto   = document.getElementById('select-produto');
+        const inputQuantidade = document.getElementById('input-quantidade');
+        const inputPreco     = document.getElementById('input-preco');
+        const infoEstoque    = document.getElementById('info-estoque');
+        const valorEstoque   = document.getElementById('valor-estoque');
+        const infoSubtotal   = document.getElementById('info-subtotal');
+        const valorSubtotal  = document.getElementById('valor-subtotal');
+
+        // Ao selecionar produto: mostra estoque atual e preenche preço
+        selectProduto.addEventListener('change', function () {
+            const option = this.options[this.selectedIndex];
+            const estoque = option.dataset.estoque;
+            const preco   = option.dataset.preco;
+
+            if (estoque !== undefined) {
+                valorEstoque.textContent = estoque;
+                infoEstoque.style.display = 'block';
+
+                // Pré-preenche o preço unitário com o preço cadastrado
+                inputPreco.value = parseFloat(preco).toFixed(2);
+            } else {
+                infoEstoque.style.display = 'none';
+            }
+
+            atualizarSubtotal();
+        });
+
+        // Atualiza o subtotal ao digitar quantidade ou preço
+        function atualizarSubtotal() {
+            const qtd   = parseFloat(inputQuantidade.value) || 0;
+            const preco = parseFloat(inputPreco.value) || 0;
+            const total = qtd * preco;
+
+            if (qtd > 0 && preco > 0) {
+                valorSubtotal.textContent = total.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
+                infoSubtotal.style.display = 'block';
+            } else {
+                infoSubtotal.style.display = 'none';
+            }
+        }
+
+        inputQuantidade.addEventListener('input', atualizarSubtotal);
+        inputPreco.addEventListener('input', atualizarSubtotal);
+    </script>
+</body>
+</html>
