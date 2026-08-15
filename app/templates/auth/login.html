@@ -3,30 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login — AAPM SENAI</title>
+    <style>
+        /* Configurações Gerais */
+        body {
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        /* Container Principal (Glassmorphism) */
+        .login-container {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 40px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Ícone de Logo */
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: #00adb5;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 32px;
+            box-shadow: 0 0 20px rgba(0, 173, 181, 0.5);
+            color: white;
+        }
+
+        .title {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 25px 0;
+            font-size: 14px;
+            color: #b0bec5;
+            font-weight: 300;
+        }
+
+        /* Mensagens de Alerta */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .success-msg {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        /* Formulário e Inputs */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            color: #b0bec5;
+            font-weight: 300;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00adb5;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 8px rgba(0, 173, 181, 0.3);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Botões */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-login {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #00adb5;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.3);
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-login:hover {
+            background: #00c4ce;
+            transform: translateY(-2px);
+        }
+
+        .btn-register {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #00adb5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 2px solid #00adb5;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .btn-register:hover {
+            background: rgba(0, 173, 181, 0.1);
+            transform: translateY(-2px);
+        }
+
+    </style>
 </head>
 <body>
     
-    <h1>Entrar no Sistema</h1>
-    <!-- Exibe mensagem de erro se existir -->
-    {% if erro %}
-        <p style="color: red;">{{ erro }}</p>
-    {% endif %}
+    <div class="login-container">
+        <!-- Ícone decorativo (pode ser substituído pela logo real do SENAI) -->
+        <div class="logo-icon">S</div>
+        
+        <h1 class="title">Entrar no Sistema</h1>
+        <p class="subtitle">Insira suas credenciais para acessar</p>
 
-    <!-- Exibe mensagem de confirmação após cadastro -->
-    {% if request.query_params.get("cadastro") == "ok" %}
-        <p style="color: green;">Cadastro realizado! faça login.</p>
-    {% endif %}    
-    
-    <form action="/auth/login" method="post">
-        Email: <input type="email" name="email" required>
-        <br><br>
-        Senha: <input type="password" name="senha">
-        <br><br>
-        <button type="submit">Entrar</button>
-    </form>
+        <!-- Exibe mensagem de erro se existir -->
+        {% if erro %}
+            <div class="alert error-msg">{{ erro }}</div>
+        {% endif %}
 
-    <p>Não tem conta? <a href="/auth/cadastro">Cadastre-se</a></p>
+        <!-- Exibe mensagem de confirmação após cadastro -->
+        {% if request.query_params.get("cadastro") == "ok" %}
+            <div class="alert success-msg">Cadastro realizado com sucesso! Faça login.</div>
+        {% endif %}    
+        
+        <form action="/auth/login" method="post">
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" required placeholder="seu@email.com">
+            </div>
+            
+            <div>
+                <label for="senha">Senha:</label>
+                <input type="password" name="senha" id="senha" required placeholder="Sua senha">
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-login">Entrar</button>
+                <a href="/auth/cadastro" class="btn-register">Cadastre-se</a>
+            </div>
+        </form>
+    </div>
 
 </body>
 </html>

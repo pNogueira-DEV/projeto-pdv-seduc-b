@@ -3,13 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pós - login</title>
+    <title>Dashboard — AAPM SENAI</title>
+    <style>
+        /* Configurações Gerais */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de Navegação no Topo */
+        .navbar {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Logo / Nome do Sistema na Navbar */
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00adb5;
+            letter-spacing: 1px;
+        }
+
+        /* Container dos Links (Abas) */
+        .nav-links {
+            display: flex;
+            gap: 25px; /* Espaço entre as abas */
+            align-items: center;
+        }
+
+        /* Estilo das Abas */
+        .nav-link {
+            color: #b0bec5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #00adb5;
+            text-shadow: 0 0 8px rgba(0, 173, 181, 0.5);
+        }
+
+        /* Botão de Sair no Topo */
+        .btn-logout {
+            padding: 8px 20px;
+            background: transparent;
+            color: #ff6b6b;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Área de Conteúdo Central (Boas-vindas) */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Container do Cartão de Boas-vindas */
+        .welcome-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 50px 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .title {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 16px;
+            color: #b0bec5;
+            font-weight: 300;
+        }
+
+        .subtitle strong {
+            color: #00adb5;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Olá, {{ usuario.nome }}</h1>
-    <p>Perfil: {{ usuario.role }}</p>
 
-    <a href="/auth/logout">Sair</a>
+    <!-- Barra de Navegação no Topo -->
+    <nav class="navbar">
+        <div class="nav-brand">AAPM SENAI</div>
+        
+        <div class="nav-links">
+            <a href="/categorias" class="nav-link">Categorias</a>
+            <a href="/produtos" class="nav-link">Produtos</a>
+            <a href="/movimentacoes" class="nav-link">Movimentações</a>
+            <a href="/usuarios" class="nav-link">Usuários</a>
+        </div>
+
+        <a href="/auth/logout" class="btn-logout">Sair</a>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="welcome-card">
+            <h1 class="title">Olá, {{ usuario.nome }}</h1>
+            <p class="subtitle">Perfil: <strong>{{ usuario.role }}</strong></p>
+        </div>
+    </main>
 
 </body>
 </html>
